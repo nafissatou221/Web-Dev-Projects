@@ -130,16 +130,39 @@ npm run dev                     # http://localhost:3000
 
 Apply the schema with `npx drizzle-kit push`, then run `db/policies.sql` against the database.
 
-Other scripts: `npm run build`, `npm run start`, `npm run lint`.
+---
+
+## 6. Build and run for production
+
+```bash
+npm install                 # install dependencies
+npx tsc --noEmit            # type-check (optional but recommended)
+npm run lint                # lint (optional)
+npm run build               # production build into .next/
+npm run start               # serve the build at http://localhost:3000
+```
+
+Notes:
+
+- **The three environment variables must be set when you build, not only when you run.** Next.js loads the API routes during `npm run build`, and the database client throws `DATABASE_URL is not set` if the variable is missing. Locally, `.env.local` is read automatically; on a host such as Vercel, set them for every environment you build in (Production and Preview).
+- `npm run build` fails fast on type errors, so a clean build means the code type-checks.
+- The build needs Node.js 20 or newer.
+- Run `npx drizzle-kit push` and `db/policies.sql` against the target database before first use; the build does not change the database.
 
 ---
 
-## 6. Deployment
+## 7. Deployment (Vercel)
 
-Deploy on Vercel with the three environment variables above. Each preview deploy can use its own Neon branch so auth and data stay isolated.
+1. Create a Vercel project from this repository.
+2. Add `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` under Settings → Environment Variables, for **Production and Preview**.
+3. Deploy: pushing to `main` builds production automatically, or run `vercel deploy --prod` from the project folder.
+4. Custom domain: add it under Settings → Domains (or `vercel domains add <name> <project>`).
+5. In the Neon console, add the site's address (for example `https://lifebalance.utachi.website`) to Neon Auth's trusted domains. Without this, sign-in from that address is refused.
+
+Each preview deploy gets its own address; add it to the trusted domains too if you need to sign in on a preview. Previews can share the production database or use a separate Neon branch.
 
 ---
 
-## 7. Original project
+## 8. Original project
 
 LifeBalance was originally created by **Marie Nafissatou Diouf** as a static HTML/CSS/JavaScript app using browser `localStorage`. Those files are kept under [`legacy/`](./legacy).
