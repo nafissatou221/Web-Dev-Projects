@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 
 type Action = (
   prev: { error: string } | null,
@@ -11,9 +11,11 @@ type Action = (
 export function AuthForm({
   mode,
   action,
+  children,
 }: {
   mode: "sign-in" | "sign-up";
   action: Action;
+  children?: ReactNode;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
   const isSignUp = mode === "sign-up";
@@ -67,6 +69,8 @@ export function AuthForm({
             {pending ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
           </button>
         </form>
+
+        {children}
 
         <p className="mt-6 text-center text-sm text-muted">
           {isSignUp ? "Already have an account? " : "New to LifeBalance? "}
