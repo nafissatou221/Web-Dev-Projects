@@ -88,7 +88,7 @@ export function TaskManager({ initialTasks }: { initialTasks: Task[] }) {
                 type="checkbox"
                 checked={task.completed}
                 onChange={() => toggle(task)}
-                className="size-4 accent-[var(--primary)]"
+                className="size-4 accent-[var(--foreground)]"
               />
               <span className={task.completed ? "text-muted line-through" : ""}>{task.text}</span>
             </li>
