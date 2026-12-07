@@ -24,9 +24,6 @@ export function AuthForm({
     <main className="flex min-h-screen items-center justify-center px-6 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 grid size-11 place-items-center rounded-xl bg-primary text-lg font-bold text-white">
-            L
-          </div>
           <h1 className="text-2xl font-bold tracking-tight">
             {isSignUp ? "Create your account" : "Welcome back"}
           </h1>

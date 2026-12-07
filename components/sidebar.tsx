@@ -43,7 +43,6 @@ export function Sidebar({
     <div className="app-shell">
       <aside className={`sidebar ${collapsed ? "is-collapsed" : ""}`}>
         <div className="sidebar-head">
-          <span className="sidebar-mark">L</span>
           <span className="sidebar-label font-semibold">LifeBalance</span>
         </div>
 
