@@ -9,9 +9,7 @@ const icons: Record<string, ReactNode> = {
   Dashboard: <rect x="3" y="3" width="7" height="7" rx="1" />,
   Tasks: <path d="m4 12 5 5L20 6" />,
   Budget: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M16 12h3" /></>,
-  Library: <><path d="M4 5h7v14H4z" /><path d="M13 5h7v14h-7z" /></>,
   Settings: <><circle cx="12" cy="12" r="3" /><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.7 3h-4l-.4 2.1a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L6.3 9a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.1h4l.4-2.1a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5a7 7 0 0 0 .1-1Z" /></>,
-  Admin: <><path d="M12 3 4 6v6c0 4.4 3.2 7.7 8 9 4.8-1.3 8-4.6 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></>,
 };
 
 export function Sidebar({
@@ -36,14 +34,12 @@ export function Sidebar({
     localStorage.setItem("lb-sidebar", next ? "collapsed" : "open");
   }
 
-  const links = ["Dashboard", "Tasks", "Budget", "Library", "Settings"];
-  if (isAdmin) links.push("Admin");
+  const links = ["Dashboard", "Tasks", "Budget", "Settings"];
 
   return (
     <div className="app-shell">
       <aside className={`sidebar ${collapsed ? "is-collapsed" : ""}`}>
         <div className="sidebar-head">
-          <span className="sidebar-mark">L</span>
           <span className="sidebar-label font-semibold">LifeBalance</span>
         </div>
 
