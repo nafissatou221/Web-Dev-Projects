@@ -42,7 +42,7 @@ Then:
 
 ## 5. Budget (1 minute)
 
-**Do:** open **Budget**. Add an income of 50000 and an expense of 12000 in the "Food" category. Go to **Dashboard**.
+**Do:** open **Budget**. Pick Type **Income**, enter 50000 and add it. Then pick **Expense**, enter 12000, set the category to "Food" and add it. Go to **Dashboard**.
 
 > "Amounts are stored in West African francs. The totals and the history are written together, so they can never disagree."
 
