@@ -10,7 +10,7 @@ export const taskUpdateSchema = z.object({
 
 export const transactionCreateSchema = z.object({
   kind: z.enum(["income", "expense", "savings"]),
-  category: z.string().trim().max(60).optional(),
+  category: z.string().trim().max(60).nullable().optional(),
   amountXof: z.number().int().positive(),
 });
 

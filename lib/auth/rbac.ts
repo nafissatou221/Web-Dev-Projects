@@ -18,6 +18,21 @@ export async function getIdentity(): Promise<Identity | null> {
   if (!session?.user) return null;
 
   const profile = await withUser(session.user.id, async (tx) => {
+    const [existing] = await tx
+      .select()
+      .from(userProfiles)
+      .where(eq(userProfiles.userId, session.user.id))
+      .limit(1);
+    if (existing) return existing;
+
+    // Covers sign-ups that bypass our server action (OAuth, direct API calls).
+    const [created] = await tx
+      .insert(userProfiles)
+      .values({ userId: session.user.id })
+      .onConflictDoNothing()
+      .returning();
+    if (created) return created;
+
     const [row] = await tx
       .select()
       .from(userProfiles)
