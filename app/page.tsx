@@ -1,9 +1,7 @@
 import Link from "next/link";
 import "./landing.css";
 
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
-const HERO_VIDEO = `${CDN}hf_20261021_093331_5998f443-1b9c-4b62-820c-8219c73c72c4.mp4`;
-const HERO_POSTER = `${CDN}hf_20261021_093215_b7826239-e451-4e15-b42b-d6bcf9497a32.png`;
+import { HERO_POSTER, HERO_VIDEO, LANDING_FONT } from "@/lib/landing-assets";
 
 export const metadata = {
   title: "LifeBalance — Plan your day, track your money",
@@ -17,7 +15,7 @@ export default function Home() {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        href={LANDING_FONT}
       />
 
       <video
@@ -46,10 +44,6 @@ export default function Home() {
           Plan your day, and<br />know your <em>money.</em>
         </h1>
         <p className="tagline">Tasks and budget in one calm place.</p>
-        <div className="hero-cta">
-          <Link href="/auth/sign-up" className="btn-landing btn-primary">Get started</Link>
-          <Link href="/auth/sign-in" className="btn-landing btn-ghost">Sign in</Link>
-        </div>
       </main>
     </div>
   );
