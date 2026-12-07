@@ -32,8 +32,8 @@
   --button-bg: #765b55;
   --on-button: #f0e4d8;
   --input-bg: #6b514a;
-  --success: green;
-  --danger: red;
+  --success: #7ee0a0;
+  --danger: #ff8a80;
   --warning: #887575;
 }
 
@@ -296,4 +296,17 @@ h3 {
   .app-main {
     padding: 1rem;
   }
+}
+
+/* Theme switch: circular reveal via the View Transitions API. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
 }

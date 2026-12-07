@@ -7,10 +7,7 @@ export const metadata = { title: "Settings — LifeBalance" };
 async function SettingsContent() {
   const identity = await requireUser();
   return (
-    <SettingsForm
-      currency={identity.profile.currency}
-      theme={identity.profile.theme}
-    />
+    <SettingsForm currency={identity.profile.currency} />
   );
 }
 
