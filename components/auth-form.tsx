@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { HERO_POSTER, HERO_VIDEO, LANDING_FONT } from "@/lib/landing-assets";
 import "@/app/landing.css";
 import { useActionState, type ReactNode } from "react";
 
@@ -23,20 +22,15 @@ export function AuthForm({
   const isSignUp = mode === "sign-up";
 
   return (
-    <div className="landing-root">
-      <link rel="stylesheet" href={LANDING_FONT} />
-      <video autoPlay muted loop playsInline preload="auto" poster={HERO_POSTER} src={HERO_VIDEO} aria-hidden="true" />
-
-      <nav className="nav">
-        <Link href="/" className="brand" aria-label="LifeBalance home">
-          <span>lifebalance</span>
-        </Link>
+    <div className="lp">
+      <nav className="lp-nav">
+        <Link href="/" className="lp-brand">LifeBalance</Link>
       </nav>
 
-      <main className="auth-wrap">
-        <div className="auth-card">
+      <main className="lp-auth">
+        <div className="lp-panel">
           <h1>{isSignUp ? "Create your account" : "Welcome back"}</h1>
-          <p className="auth-sub">
+          <p className="lp-sub">
             {isSignUp ? "Start organising your tasks and budget." : "Sign in to continue to LifeBalance."}
           </p>
 
@@ -56,16 +50,16 @@ export function AuthForm({
               <input id="password" name="password" type="password" required minLength={8} placeholder="At least 8 characters" />
             </div>
 
-            {state?.error && <p className="auth-error">{state.error}</p>}
+            {state?.error && <p className="lp-error">{state.error}</p>}
 
-            <button type="submit" disabled={pending} className="btn-landing btn-primary">
+            <button type="submit" disabled={pending} className="lp-btn lp-btn-primary">
               {pending ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
             </button>
           </form>
 
           {children}
 
-          <p className="auth-switch">
+          <p className="lp-switch">
             {isSignUp ? "Already have an account? " : "New to LifeBalance? "}
             <Link href={isSignUp ? "/auth/sign-in" : "/auth/sign-up"}>{isSignUp ? "Sign in" : "Create one"}</Link>
           </p>
