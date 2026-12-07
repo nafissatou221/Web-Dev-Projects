@@ -1,0 +1,219 @@
+/* Landing and auth pages. Same palette as the original LifeBalance:
+   floralwhite page, taupe panels, rose headings, brown text. */
+
+.lp {
+  --rose: rgb(144, 97, 97);
+  --brown: rgb(107, 80, 80);
+  --taupe: rgb(231, 227, 220);
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
+  background: floralwhite;
+  color: var(--brown);
+}
+
+.lp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 4vw, 48px);
+}
+.lp-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rose);
+}
+.lp-actions {
+  display: flex;
+  gap: 10px;
+}
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--taupe);
+  color: var(--brown);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lp-btn-primary {
+  background: var(--rose);
+  color: floralwhite;
+}
+
+.lp-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 24px 4vh;
+  text-align: center;
+}
+.lp-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--rose);
+}
+.lp-tagline {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 30px);
+  color: var(--brown);
+}
+.lp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 720px);
+  margin-top: 28px;
+}
+.lp-card {
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--taupe);
+  text-align: left;
+}
+.lp-card h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--rose);
+}
+.lp-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  .lp-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+}
+
+/* Auth */
+.lp-auth {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px 6vh;
+  overflow-y: auto;
+}
+.lp-panel {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 10px;
+  background: var(--taupe);
+}
+.lp-panel h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 30px;
+  color: var(--rose);
+}
+.lp-sub {
+  margin: 8px 0 22px;
+  text-align: center;
+}
+.lp-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lp-panel label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--rose);
+}
+.lp-panel input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--rose);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--brown);
+  outline: none;
+}
+.lp-panel button.lp-btn {
+  width: 100%;
+}
+.lp-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.lp-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 0, 0, 0.08);
+  color: #b00020;
+  font-size: 14px;
+}
+.lp-switch {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.lp-switch a {
+  font-weight: 700;
+  color: var(--rose);
+}
+.lp-demo-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lp-demo-rule::before,
+.lp-demo-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rose);
+  opacity: 0.35;
+}
+.lp-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--rose);
+  border-radius: 10px;
+  background: floralwhite;
+  color: var(--brown);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-demo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.lp-demo strong {
+  display: block;
+  color: var(--rose);
+}
+.lp-demo small {
+  font-size: 13px;
+}

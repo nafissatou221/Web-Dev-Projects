@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+/* Exact palette from the original LifeBalance stylesheet (legacy/style.css). */
+:root {
+  --background: floralwhite;
+  --surface: rgb(231, 227, 220);
+  --foreground: rgb(107, 80, 80);
+  --heading: rgb(144, 97, 97);
+  --muted: rgb(107, 80, 80);
+  --border: rgb(231, 227, 220);
+  --primary: rgb(144, 97, 97);
+  --primary-soft: gainsboro;
+  --on-primary: floralwhite;
+  --button-bg: rgb(144, 97, 97);
+  --on-button: floralwhite;
+  --input-bg: #ffffff;
+  --success: green;
+  --danger: red;
+  --warning: rgb(136, 117, 117);
+}
+
+[data-theme="dark"] {
+  --background: #9a827b;
+  --surface: #493b37;
+  --foreground: #f0e4d8;
+  --heading: #e6c8b8;
+  --muted: #f0e4d8;
+  --border: #a88b7d;
+  --primary: #a8796d;
+  --primary-soft: #6b514a;
+  --on-primary: #fff0e5;
+  --button-bg: #765b55;
+  --on-button: #f0e4d8;
+  --input-bg: #6b514a;
+  --success: #7ee0a0;
+  --danger: #ff8a80;
+  --warning: #887575;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+}
+
+* {
+  border-color: var(--border);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 22px rgb(90 70 60 / 0.06);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--foreground);
+  padding: 0.6rem 0.8rem;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: var(--on-button);
+}
+.btn-danger {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  background: transparent;
+}
+
+/* Motion */
+.btn {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.btn.is-busy .btn-icon {
+  animation: btn-spin 700ms linear infinite;
+}
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sidebar */
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  height: 100vh;
+  width: 15rem;
+  overflow: hidden;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar.is-collapsed {
+  width: 4.75rem;
+}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 4.5rem;
+  padding: 0 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-mark {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+.sidebar-label,
+.sidebar-foot-text {
+  white-space: nowrap;
+  transition:
+    opacity 160ms ease,
+    transform 200ms ease;
+}
+.sidebar.is-collapsed .sidebar-label,
+.sidebar.is-collapsed .sidebar-foot-text {
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1.1rem;
+  margin: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: var(--foreground);
+}
+.sidebar-link:hover {
+  background: var(--primary-soft);
+  color: var(--heading);
+}
+.sidebar-link.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sidebar-icon {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.sidebar-toggle {
+  margin: 0.6rem;
+  width: calc(100% - 1.2rem);
+  justify-content: flex-start;
+}
+.sidebar.is-collapsed .sidebar-toggle .btn-text {
+  display: none;
+}
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.app-main {
+  padding: 2rem;
+  max-width: 72rem;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+}
+.stat-item {
+  flex: 1 1 10rem;
+  padding: 0.4rem 1.4rem;
+  border-left: 1px solid var(--border);
+}
+.stat-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.progress-ring {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.progress-ring-inner {
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+@media (max-width: 640px) {
+  .app-topbar,
+  .app-main {
+    padding: 1rem;
+  }
+}
+
+/* Theme switch: circular reveal via the View Transitions API. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
