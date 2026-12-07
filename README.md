@@ -14,8 +14,6 @@ Live app: [GitHub Pages (legacy version)](https://nafissatou221.github.io/Web-De
 | **Tasks** | Create tasks, tick them complete, reset the list — persisted per user |
 | **Budget** | Record income, expenses (with category), and savings; browse recent transactions; reset |
 | **Settings** | Choose display currency (XOF / EUR / USD) and light/dark theme |
-| **Library** | Read premium guides. Access is controlled by licences (see [DRM](#6-drm-digital-rights-management)) |
-| **Admin** | Publish premium content, grant/revoke licences, review the access audit log |
 
 The original app stored everything in browser `localStorage`. The rewrite moves all state into Postgres so that data is private per account, durable, and server-authoritative.
 
@@ -177,21 +175,17 @@ Threat model: this stops casual sharing and direct URL access, and makes abuse a
 ```text
 app/
   (auth)/auth/sign-in/…       sign-in and sign-up pages + server actions
-  (app)/dashboard/…           protected app shell (tasks, budget, settings, library, admin)
+  (app)/dashboard/…           protected app shell (tasks, budget, settings)
   api/auth/[...path]/route.ts Managed Better Auth proxy
   api/tasks/route.ts          task CRUD
   api/transactions/route.ts   income / expense / savings entries
   api/settings/route.ts       currency and theme
-  api/content/[id]/route.ts   DRM-gated premium content
-  api/admin/…                 licence and content management
   proxy.ts                    session middleware (Next.js 16)
 lib/
   auth/server.ts              createNeonAuth instance
   auth/client.ts              browser auth client
   auth/rbac.ts                role guards
   db/client.ts, db/schema.ts  Drizzle client and schema
-  drm/entitlements.ts         licence checks
-  drm/tokens.ts               HMAC token issue/verify
   money.ts                    XOF/EUR/USD conversion and formatting
 legacy/                       original static HTML/CSS/JS version
 ```
