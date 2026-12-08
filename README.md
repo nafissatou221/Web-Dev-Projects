@@ -2,7 +2,6 @@
 
 **Live app:** [lifebalance-nu.vercel.app](https://lifebalance-nu.vercel.app)
 
-Detailed code walkthrough: [COMPRENDRE_LE_PROJET.md](COMPRENDRE_LE_PROJET.md)
 
 LifeBalance started as a small HTML/CSS/JavaScript project for keeping daily tasks and money in one place. This repository is the same app rebuilt with React on the front and a Node/Express API backed by MySQL.
 
