@@ -33,7 +33,14 @@ Amounts are stored in XOF, as in the original version. EUR and USD are only conv
 
 Requirements: Node.js 18+ and a MySQL database.
 
-The API reads its settings from `server/.env`. A template is committed as `server/.env.example`, but the real `.env` file is ignored by Git because it contains the database password and the JWT secret. Create it from the template, then fill in the connection details:
+There are two `.env.example` files because the front and the API do not need the same values:
+
+| Template | Used by | Contains |
+| --- | --- | --- |
+| `server/.env.example` | the API | database connection, JWT secret, `CLIENT_URL` |
+| `client/.env.example` | React | only `VITE_API_URL` |
+
+Each real `.env` file is ignored by Git because it holds local secrets (database password, JWT secret). The templates stay on GitHub so anyone can see which keys are needed. Start by copying the templates, then fill in the values:
 
 ```bash
 cd server
@@ -63,7 +70,7 @@ To build the front-end for production:
 cd client && npm run build
 ```
 
-Render and Vercel do **not** read `.env` files. Their variables are set in their own dashboards, and the committed `.env.example` files only serve as a template.
+Render and Vercel do **not** read these `.env` files. Their variables are set in their own dashboards. Locally, `npm run dev` uses `node --watch` to restart the API on file changes.
 
 ## The API
 
