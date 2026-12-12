@@ -1,8 +1,10 @@
-const router = require('express').Router();
-const bcrypt = require('bcryptjs');
-const { User } = require('../models');
-const { authenticate, signToken } = require('../middleware/auth');
-const asyncHandler = require('../utils/asyncHandler');
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import { User } from '../models/index.js';
+import { authenticate, signToken } from '../middleware/auth.js';
+import asyncHandler from '../utils/asyncHandler.js';
+
+const router = express.Router();
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -60,4 +62,4 @@ router.post('/logout', (_req, res) => res.json({ message: 'Logged out.' }));
 // Used by the React app on refresh to restore the session and saved settings.
 router.get('/me', authenticate, (req, res) => res.json({ user: req.user }));
 
-module.exports = router;
+export default router;

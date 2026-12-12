@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import sequelize from '../config/database.js';
 
 const User = sequelize.define(
   'User',
@@ -53,4 +53,4 @@ User.prototype.toJSON = function toJSON() {
   return safeValues;
 };
 
-module.exports = User;
+export default User;

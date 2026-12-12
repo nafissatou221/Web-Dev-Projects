@@ -1,7 +1,9 @@
-const router = require('express').Router();
-const { Transaction } = require('../models');
-const { authenticate } = require('../middleware/auth');
-const asyncHandler = require('../utils/asyncHandler');
+import express from 'express';
+import { Transaction } from '../models/index.js';
+import { authenticate } from '../middleware/auth.js';
+import asyncHandler from '../utils/asyncHandler.js';
+
+const router = express.Router();
 
 router.use(authenticate);
 
@@ -90,4 +92,4 @@ router.delete(
   })
 );
 
-module.exports = router;
+export default router;

@@ -1,6 +1,6 @@
-const { ValidationError, UniqueConstraintError } = require('sequelize');
+import { ValidationError, UniqueConstraintError } from 'sequelize';
 
-module.exports = (error, _req, res, _next) => {
+export default function errorHandler(error, _req, res, _next) {
   console.error('[API error]', error.message);
 
   if (error instanceof UniqueConstraintError) {
@@ -16,4 +16,4 @@ module.exports = (error, _req, res, _next) => {
   }
 
   return res.status(500).json({ message: 'Something went wrong on the server.' });
-};
+}

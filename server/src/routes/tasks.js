@@ -1,7 +1,9 @@
-const router = require('express').Router();
-const { Task } = require('../models');
-const { authenticate } = require('../middleware/auth');
-const asyncHandler = require('../utils/asyncHandler');
+import express from 'express';
+import { Task } from '../models/index.js';
+import { authenticate } from '../middleware/auth.js';
+import asyncHandler from '../utils/asyncHandler.js';
+
+const router = express.Router();
 
 // Every task route is private AND scoped to the logged-in user.
 router.use(authenticate);
@@ -52,4 +54,4 @@ router.delete(
   })
 );
 
-module.exports = router;
+export default router;

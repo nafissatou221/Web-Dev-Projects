@@ -1,7 +1,7 @@
-const jwt = require('jsonwebtoken');
-const { User } = require('../models');
+import jwt from 'jsonwebtoken';
+import { User } from '../models/index.js';
 
-function signToken(user) {
+export function signToken(user) {
   return jwt.sign(
     { id: user.id, role: user.role },
     process.env.JWT_SECRET || 'dev-only-secret-change-me',
@@ -10,7 +10,7 @@ function signToken(user) {
 }
 
 // AUTHENTICATION: who are you?
-async function authenticate(req, res, next) {
+export async function authenticate(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
 
@@ -32,7 +32,7 @@ async function authenticate(req, res, next) {
 }
 
 // AUTHORIZATION: are you allowed to do this? (roles are stored on the user)
-function authorize(...allowedRoles) {
+export function authorize(...allowedRoles) {
   return (req, res, next) => {
     if (!allowedRoles.length || allowedRoles.includes(req.user.role)) {
       return next();
@@ -40,5 +40,3 @@ function authorize(...allowedRoles) {
     return res.status(403).json({ message: 'You do not have permission to do that.' });
   };
 }
-
-module.exports = { authenticate, authorize, signToken };

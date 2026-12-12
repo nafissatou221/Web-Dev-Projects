@@ -1,7 +1,7 @@
-const sequelize = require('../config/database');
-const User = require('./user');
-const Task = require('./task');
-const Transaction = require('./transaction');
+import sequelize from '../config/database.js';
+import User from './user.js';
+import Task from './task.js';
+import Transaction from './transaction.js';
 
 User.hasMany(Task, {
   foreignKey: { name: 'userId', allowNull: false },
@@ -15,4 +15,4 @@ User.hasMany(Transaction, {
 });
 Transaction.belongsTo(User, { foreignKey: 'userId' });
 
-module.exports = { sequelize, User, Task, Transaction };
+export { sequelize, User, Task, Transaction };

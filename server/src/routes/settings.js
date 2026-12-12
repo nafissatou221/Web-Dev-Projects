@@ -1,6 +1,8 @@
-const router = require('express').Router();
-const { authenticate } = require('../middleware/auth');
-const asyncHandler = require('../utils/asyncHandler');
+import express from 'express';
+import { authenticate } from '../middleware/auth.js';
+import asyncHandler from '../utils/asyncHandler.js';
+
+const router = express.Router();
 
 router.use(authenticate);
 
@@ -32,4 +34,4 @@ router.put(
   })
 );
 
-module.exports = router;
+export default router;
