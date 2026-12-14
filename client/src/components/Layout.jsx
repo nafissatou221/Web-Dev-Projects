@@ -49,9 +49,7 @@ export default function Layout() {
             <button type="button" className="nav-logout" onClick={handleLogout}>
               Log out
             </button>
-            <span className="nav-user" title={user?.email}>
-              {user?.name}
-            </span>
+            <span className="nav-user">{user?.name}</span>
           </nav>
         </section>
         <Outlet />
