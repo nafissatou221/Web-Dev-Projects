@@ -13,14 +13,11 @@ const app = express();
 const PORT = Number(process.env.PORT || 5000);
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || /\.vercel\.app$/.test(origin)) {
+      if (!origin || origin===allowedOrigins ) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS'));
@@ -54,6 +51,6 @@ async function start() {
     process.exit(1);
   }
 }
-
 start();
+
 export default app;

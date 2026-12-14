@@ -43,7 +43,6 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Same behaviour as the original app: the theme lives on <body>.
   useEffect(() => {
     document.body.classList.toggle('dark-mode', settings.theme === 'Dark');
   }, [settings.theme]);

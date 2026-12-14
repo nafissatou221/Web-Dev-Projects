@@ -17,7 +17,6 @@ const Transaction = sequelize.define(
       type: DataTypes.STRING(100),
       allowNull: true
     },
-    // Always stored in XOF, the app's base currency. Converted for display only.
     amount: {
       type: DataTypes.DECIMAL(12, 2),
       allowNull: false,

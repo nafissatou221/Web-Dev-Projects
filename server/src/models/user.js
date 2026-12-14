@@ -15,7 +15,7 @@ const User = sequelize.define(
       validate: { notEmpty: { msg: 'Name is required.' } }
     },
     email: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.STRING(250),
       allowNull: false,
       unique: true,
       validate: { isEmail: { msg: 'Enter a valid email address.' } },
@@ -24,7 +24,7 @@ const User = sequelize.define(
       }
     },
     passwordHash: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.STRING(250),
       allowNull: false,
       field: 'password_hash'
     },
@@ -47,7 +47,6 @@ const User = sequelize.define(
   { tableName: 'users' }
 );
 
-// Never expose the password hash (or any other sensitive field) in API responses.
 User.prototype.toJSON = function toJSON() {
   const { passwordHash, ...safeValues } = this.get();
   return safeValues;
