@@ -1,6 +1,5 @@
 const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(
-  /\/$/,
-  ''
+  /\/$/, ''
 );
 
 const TOKEN_KEY = 'lifebalance_token';
@@ -22,6 +21,8 @@ async function request(path, options = {}) {
     'Content-Type': 'application/json',
     ...(options.headers || {})
   };
+
+  
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let response;

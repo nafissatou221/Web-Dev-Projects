@@ -1,6 +1,4 @@
 import 'dotenv/config';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import express from 'express';
 import cors from 'cors';
@@ -22,7 +20,6 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 app.use(
   cors({
     origin(origin, callback) {
-      // No origin = same-origin/health checks; Vercel previews are allowed too.
       if (!origin || allowedOrigins.includes(origin) || /\.vercel\.app$/.test(origin)) {
         return callback(null, true);
       }
@@ -47,8 +44,6 @@ async function start() {
   try {
     await sequelize.authenticate();
     if (process.env.DB_SYNC !== 'false') {
-      // Some MySQL-compatible hosts (e.g. TiDB Starter) disable foreign keys.
-      // Set DB_SYNC_CONSTRAINTS=true to create them when your host supports it.
       await sequelize.sync({ constraints: process.env.DB_SYNC_CONSTRAINTS === 'true' });
     }
     app.listen(PORT, () => {
@@ -60,8 +55,5 @@ async function start() {
   }
 }
 
-const isMain =
-  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) start();
-
+start();
 export default app;

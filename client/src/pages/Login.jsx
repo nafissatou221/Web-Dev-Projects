@@ -33,24 +33,16 @@ export default function Login() {
         <p>Your tasks and budget are waiting for you.</p>
 
         <label htmlFor="login-email">Email</label>
-        <input
-          id="login-email"
-          type="email"
-          autoComplete="email"
-          value={email}
+        <input id="login-email" type="email"
+          autoComplete="email" value={email}
           onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-
+          required />
+          
         <label htmlFor="login-password">Password</label>
-        <input
-          id="login-password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
+        <input id="login-password" type="password"
+          autoComplete="current-password" value={password}
           onChange={(event) => setPassword(event.target.value)}
-          required
-        />
+          required />
 
         {error && <p className="form-error">{error}</p>}
 
